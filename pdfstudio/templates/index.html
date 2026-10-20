@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e5322d'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='11' fill='white' text-anchor='middle'%3EPDF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" data-home>
+    <span class="logo">PDF</span><span>Studio</span>
+  </a>
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="search" type="search" placeholder="Search tools…" autocomplete="off">
+  </div>
+  <button class="icon-btn" id="theme-btn" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+  <button class="icon-btn" id="settings-btn" title="Settings">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <h1>Every PDF tool you need, on your own computer</h1>
+    <p>Merge, split, compress, convert, edit, sign, protect, OCR, summarize and translate PDFs.
+       Your files are processed locally and never leave this machine (except the AI tools, which send text to Claude).</p>
+  </section>
+  <nav class="filters" id="filters"></nav>
+  <section class="grid" id="grid"></section>
+  <p class="foot" id="capabilities"></p>
+</main>
+
+<main id="tool" hidden>
+  <div class="tool-head">
+    <button class="back" data-home>
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg> All tools
+    </button>
+    <div class="tool-title">
+      <span class="tool-icon" id="tool-icon"></span>
+      <div>
+        <h2 id="tool-name"></h2>
+        <p id="tool-desc"></p>
+      </div>
+    </div>
+    <p class="needs" id="tool-needs" hidden></p>
+  </div>
+
+  <div class="workspace">
+    <div class="main-col">
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="file-input" hidden>
+        <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <strong id="drop-label">Select PDF file</strong>
+        <span>or drop files here</span>
+      </label>
+      <ul class="file-list" id="file-list"></ul>
+      <div id="editor"></div>
+    </div>
+    <aside class="side-col">
+      <form id="options" class="options" autocomplete="off"></form>
+      <button class="run" id="run-btn" disabled>
+        <span id="run-label">Run</span>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </button>
+      <div id="result" class="result" hidden></div>
+    </aside>
+  </div>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" class="dialog-body">
+    <h3>Settings</h3>
+    <label class="field">
+      <span>Claude API key <small>(for AI Summarizer and Translate PDF)</small></span>
+      <input type="password" id="api-key" placeholder="sk-ant-…">
+      <small id="api-key-status"></small>
+      <small>Get a key at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>.
+        It's stored only on this computer in <code>~/.pdfstudio/config.json</code>.</small>
+    </label>
+    <div class="dialog-actions">
+      <button value="cancel" class="secondary">Close</button>
+      <button value="save" id="save-settings">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="sig-dialog">
+  <form method="dialog" class="dialog-body sig-body">
+    <h3 id="sig-title">Create your signature</h3>
+    <div class="tabs" id="sig-tabs">
+      <button type="button" data-tab="draw" class="active">Draw</button>
+      <button type="button" data-tab="type">Type</button>
+      <button type="button" data-tab="upload">Upload</button>
+    </div>
+    <div data-pane="draw">
+      <canvas id="sig-canvas" width="600" height="200"></canvas>
+      <div class="row">
+        <label>Color <input type="color" id="sig-color" value="#1a237e"></label>
+        <button type="button" class="secondary" id="sig-clear">Clear</button>
+      </div>
+    </div>
+    <div data-pane="type" hidden>
+      <input type="text" id="sig-text" placeholder="Your name">
+      <div class="sig-fonts" id="sig-fonts"></div>
+    </div>
+    <div data-pane="upload" hidden>
+      <input type="file" id="sig-file" accept="image/*">
+      <small>A photo of your signature on white paper works; the white background is removed automatically.</small>
+    </div>
+    <div class="dialog-actions">
+      <button value="cancel" class="secondary">Cancel</button>
+      <button value="ok" id="sig-ok">Use this</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

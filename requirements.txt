@@ -1,0 +1,15 @@
+flask>=3.0
+waitress>=3.0
+pymupdf>=1.26
+pymupdf4llm>=0.0.17
+pikepdf>=9.0
+pdf2docx>=0.5.8
+python-docx>=1.1
+python-pptx>=1.0
+openpyxl>=3.1
+pillow>=10.0
+pillow-heif>=0.18
+numpy>=1.26
+markdown>=3.5
+qrcode>=7.4
+anthropic>=1.0
