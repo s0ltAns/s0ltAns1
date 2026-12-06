@@ -9,6 +9,10 @@ import zipfile
 from pathlib import Path
 
 
+# On Windows, don't flash a console window for every helper program the desktop app runs.
+NO_WINDOW = {"creationflags": 0x08000000} if os.name == "nt" else {}  # CREATE_NO_WINDOW
+
+
 class ToolError(Exception):
     """An error whose message is safe and useful to show the user."""
 
@@ -163,7 +167,8 @@ def tesseract_tessdata():
     if not exe:
         return None
     try:
-        out = subprocess.run([exe, "--list-langs"], capture_output=True, text=True, timeout=20)
+        out = subprocess.run([exe, "--list-langs"], capture_output=True, text=True, timeout=20,
+                             **NO_WINDOW)
         m = re.search(r'"(.+?)"', out.stdout + out.stderr)
         if m:
             return m.group(1)
@@ -199,7 +204,7 @@ def install_hint(program):
 
 def run(cmd, timeout=300):
     try:
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, **NO_WINDOW)
     except subprocess.TimeoutExpired:
         raise ToolError(f"{Path(cmd[0]).name} took too long and was stopped.")
     if res.returncode != 0:

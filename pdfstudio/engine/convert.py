@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pymupdf
 
-from .common import (ToolError, as_bool, as_int, find_chrome, find_ghostscript, find_soffice,
+from .common import (NO_WINDOW, ToolError, as_bool, as_int, find_chrome, find_ghostscript, find_soffice,
                      install_hint, out_path, run, stem, zip_outputs)
 from .registry import Result, opt, tool
 
@@ -342,7 +342,7 @@ def html_to_pdf(files, opts, workdir):
             cmd = [chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
                    f"--user-data-dir={prof}", "--no-pdf-header-footer",
                    "--virtual-time-budget=10000", f"--print-to-pdf={dst}", url]
-            subprocess.run(cmd, capture_output=True, timeout=120)
+            subprocess.run(cmd, capture_output=True, timeout=120, **NO_WINDOW)
         if dst.exists() and dst.stat().st_size > 0:
             return Result(files=[dst], message="Converted with your browser's print engine.")
 

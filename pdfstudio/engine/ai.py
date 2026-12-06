@@ -15,7 +15,8 @@ from pathlib import Path
 import pymupdf
 
 from . import config
-from .common import ToolError, as_bool, as_int, find_tesseract, install_hint, out_path, stem, tesseract_tessdata
+from .common import (NO_WINDOW, ToolError, as_bool, as_int, find_tesseract, install_hint, out_path, stem,
+                     tesseract_tessdata)
 from .convert import IMAGE_EXT, _open, images_to_pdf
 from .registry import Result, opt, tool
 
@@ -42,7 +43,7 @@ def _tesseract_langs():
     exe = find_tesseract()
     if not exe:
         return set()
-    out = subprocess.run([exe, "--list-langs"], capture_output=True, text=True)
+    out = subprocess.run([exe, "--list-langs"], capture_output=True, text=True, **NO_WINDOW)
     return {ln.strip() for ln in out.stdout.splitlines()[1:] if ln.strip()}
 
 

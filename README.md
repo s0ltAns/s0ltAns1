@@ -5,7 +5,20 @@ securing, OCR-ing, summarizing and translating PDFs, plus bulk image tools. It r
 small web app in your browser, so your files are never uploaded to anyone's server. The two AI tools are the
 exception: they send the document to Claude.
 
-## Start it
+## Windows app
+
+Download **PDFStudio-Setup.exe** from the
+[PDF Studio for Windows release](https://github.com/s0ltAns/s0ltAns1/releases/tag/windows-latest) and run it.
+No Python needed. It installs for your user only (no admin rights) and adds PDF Studio to the Start menu,
+plus a desktop shortcut if you tick it. The app opens in its own window.
+
+Windows may show "Windows protected your PC" because the app isn't code-signed: click **More info → Run anyway**.
+There's also **PDFStudio-portable.zip** if you'd rather unzip and run `PDFStudio.exe` without installing.
+
+The installer is built automatically on a Windows machine by `.github/workflows/windows.yml`
+(PyInstaller + Inno Setup, see `packaging/windows/`). The build runs a self-test before publishing.
+
+## Start it from source (Windows, macOS, Linux)
 
 1. Install **Python 3.10+** from <https://www.python.org/downloads/> (on Windows, tick "Add Python to PATH").
 2. Download this repository (green **Code** button → **Download ZIP**, then unzip), or `git clone` it.
